@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Prețuri Energie Electrică — România | Comparator & Alerte Scumpiri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  *{box-sizing:border-box}
+  :root{
+    --bg:#eef1f6; --surface:#ffffff; --surface2:#f7f8fb; --ink:#0c1526; --muted:#5a6a85; --line:#d7dde9;
+    --yellow:#f5c400; --yellow-ink:#111827; --blue:#0b3dff; --red:#d92d20; --red-bg:#fff1f0; --green:#067647; --green-bg:#ecfdf3;
+    --radius:18px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070c1a; --surface:#10182e; --surface2:#0c1428; --ink:#eef2ff; --muted:#9fb0cc; --line:#233152;
+      --red-bg:#2a1215; --green-bg:#0a241a;
+      color-scheme: dark;
+    }
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55}
+  a{color:var(--blue)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Top strip */
+  .topstrip{background:#0c1526;color:#fff}
+  .topstrip .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+  .topstrip p{margin:0;font-size:13px;letter-spacing:.02em}
+  .topstrip strong{color:var(--yellow)}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0c1526;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;text-decoration:none;min-height:36px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#12b76a;box-shadow:0 0 0 4px #12b76a22}
+  /* Hero */
+  .hero{padding:36px 0 18px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:20px}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-family:"Libre Franklin",sans-serif;font-weight:900;line-height:.95;letter-spacing:-.03em;font-size:clamp(42px,7vw,76px);margin:0}
+  h1 em{font-style:normal;background:var(--yellow);color:#111;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .lead{font-size:18px;color:var(--muted);max-width:620px;margin:16px 0 0}
+  .lead strong{color:var(--ink)}
+  .hero-card{background:var(--ink);color:#fff;border-radius:20px;padding:22px;position:relative;overflow:hidden}
+  @media(prefers-color-scheme: dark){.hero-card{background:#16224a;border:1px solid var(--line)}}
+  .hero-card:after{content:"⚡";position:absolute;right:-6px;bottom:-28px;font-size:140px;opacity:.12;line-height:1}
+  .hero-card .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin:0}
+  .big-price{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:56px;line-height:1;margin:8px 0 2px}
+  .big-price span{font-size:20px;font-weight:600;opacity:.8}
+  .hero-card p{margin:6px 0 0;font-size:14px;opacity:.9;max-width:32ch}
+  /* Alert */
+  .alert{margin:18px 0 0;background:var(--red-bg);border:1px solid #fecdca;border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+  @media(max-width:700px){.alert{grid-template-columns:1fr}}
+  @media(prefers-color-scheme: dark){.alert{border-color:#5a2320}}
+  .alert-badge{background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;white-space:nowrap;text-align:center}
+  .alert h2{margin:0;font-size:18px;line-height:1.3}
+  .alert p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  .alert-price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;white-space:nowrap}
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 0}
+  @media(max-width:700px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .stat .n{font-family:"Libre Franklin",sans-serif;font-weight:900;font-size:32px;line-height:1}
+  .stat .n.red{color:var(--red)} .stat .n.green{color:var(--green)}
+  .stat p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  /* Sections */
+  section{padding:28px 0 0}
+  .sec-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px}
+  h2.sec{font-family:"Libre Franklin",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0}
+  .sec-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:52ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  /* Table */
+  .table-wrap{overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{ text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+  td{padding:16px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:18px;white-space:nowrap}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:999px}
+  .tag.best{background:var(--green-bg);color:var(--green);border:1px solid #a6f4c5}
+  .tag.up{background:var(--red-bg);color:var(--red);border:1px solid #fecdca}
+  .tag.soon{background:#fffaeb;color:#b54708;border:1px solid #fedf89}
+  .supplier{font-weight:700}
+  .offer{color:var(--muted);font-size:13.5px}
+  @media(max-width:700px){
+    thead{display:none}
+    table, tbody, tr, td{display:block;width:100%}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    td{border:none;padding:6px 16px}
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  /* Grid 2 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+  .inner{padding:20px}
+  .inner h3{margin:0 0 8px;font-size:18px}
+  .inner p{margin:0;color:var(--muted);font-size:14.5px}
+  /* Calculator */
+  .calc{background:#0c1526;color:#fff;border-radius:20px;padding:22px}
+  @media(prefers-color-scheme: dark){.calc{background:#101c3f;border:1px solid var(--line)}}
+  .calc h3{margin:0;font-size:20px}
+  .calc p{color:#cbd5e1;font-size:14px}
+  label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;display:block;margin-top:14px;margin-bottom:6px}
+  input[type=number], select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #334155;background:#fff;color:#0c1526;font-size:16px;min-height:48px}
+  .calc-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .outbox{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:14px}
+  .outbox .v{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600}
+  .outbox .l{font-size:12.5px;opacity:.8}
+  .diff{margin-top:12px;background:var(--yellow);color:#111827;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14.5px}
+  /* Chart */
+  .bars{display:flex;align-items:end;gap:28px;height:180px;padding:10px 6px 0;border-bottom:2px solid var(--line);margin-top:16px}
+  .barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:8px}
+  .bar{width:100%;max-width:120px;border-radius:10px 10px 0 0}
+  .bar.old{background:#94a3b8;height:37%}
+  .bar.new{background:var(--red);height:100%}
+  .barval{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px}
+  .barlab{font-size:13px;color:var(--muted);text-align:center;padding:8px 0 2px}
+  /* Timeline */
+  .timeline{display:grid;gap:0}
+  .titem{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .titem:last-child{border-bottom:none}
+  @media(max-width:560px){.titem{grid-template-columns:1fr}}
+  .tdate{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px}
+  .titem h4{margin:0;font-size:16px}
+  .titem p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step b{display:flex;width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#111;align-items:center;justify-content:center;font-size:16px;margin-bottom:10px}
+  .step h4{margin:0 0 6px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  /* GitHub */
+  .gh{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+  @media(max-width:820px){.gh{grid-template-columns:1fr}}
+  .gh code{font-family:"IBM Plex Mono",monospace;background:var(--surface2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+  .gh ol{margin:10px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  .gh ol li{margin:6px 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent}
+  .btn-dark{background:#0c1526;color:#fff}
+  .btn-yellow{background:var(--yellow);color:#111}
+  footer{padding:28px 0 36px;color:var(--muted);font-size:13px}
+  footer .wrap{border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="topstrip">
+  <div class="wrap">
+    <p>Snapshot prețuri: <strong>8 decembrie 2026</strong> • România • Prețuri finale cu taxe, pentru consum casnic</p>
+    <a class="pill" href="https://github.com/mih4ipop4-bot/WebPowerTrack" target="_blank" rel="noopener"><span class="dot"></span> Repo GitHub Pages: WebPowerTrack ↗</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">România • Energie electrică • Decembrie 2026</p>
+        <h1>Cât plătești<br>de fapt<br>pentru <em>curent?</em></h1>
+        <p class="lead">Comparatorul cu prețurile reale din ofertele furnizorilor, alertele de scumpire deja anunțate și calculatorul care îți arată factura în 10 secunde. <strong>Cel mai mic preț rămâne la Hidroelectrica.</strong></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+          <a class="btn btn-dark" href="#comparator" style="background:var(--ink);color:var(--bg)">Vezi comparatorul ↓</a>
+          <a class="btn btn-yellow" href="#calculator">Calculează factura →</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="label">Cel mai ieftin acum — București</p>
+        <div class="big-price">1,19 <span>lei / kWh</span></div>
+        <p><strong>Hidroelectrica — Viitor Hidro</strong><br>Preț final cu toate taxele. La 150 kWh / lună înseamnă ~179 lei, față de ~338 lei la tariful maxim de serviciu universal din ianuarie.</p>
+        <p style="margin-top:14px;font-size:12.5px;opacity:.75">Verificat 8 dec 2026 • Prețul variază ușor în funcție de zona de distribuție.</p>
+      </div>
+    </div>
+
+    <div class="alert" role="alert">
+      <span class="alert-badge">Scumpire anunțată</span>
+      <div>
+        <h2>De la 1 ianuarie 2027, serviciul universal urcă din nou</h2>
+        <p>Dacă nu ai o ofertă concurențială activă, treci automat la tariful de serviciu universal al furnizorului tău de ultimă instanță.</p>
+      </div>
+      <div class="alert-price">1,93 – 2,25 lei/kWh</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n red">+172%</div><p><strong>Piața spot OPCOM</strong> — media 1–5 dec 2026 a fost ~1.998 lei/MWh, față de aceeași perioadă din 2025. Presiunea se vede deja în oferte.</p></div>
+      <div class="stat"><div class="n">1,53 lei</div><p><strong>PPC Fix Online</strong> — majorat în decembrie 2026. Cu 0,34 lei/kWh peste Hidroelectrica, adică +51 lei la fiecare 150 kWh consumați.</p></div>
+      <div class="stat"><div class="n green">−159 lei</div><p><strong>Economie lunară posibilă</strong> la 150 kWh dacă treci de la 2,25 lei (maxim serviciu universal) la 1,19 lei (Hidroelectrica).</p></div>
+    </div>
+  </div>
+
+  <section id="comparator">
+    <div class="sec-head">
+      <h2 class="sec">Comparator — oferte cu preț verificat</h2>
+      <p>Preț final în lei/kWh, cu transport, distribuție, taxe și TVA incluse. Zona de referință: București. Tabelul include doar ofertele al căror preț final a fost verificat pentru snapshot-ul din 8 decembrie 2026.</p>
+    </div>
+    <div class="card table-wrap">
+      <table aria-label="Comparator prețuri energie electrică">
+        <thead><tr><th>Furnizor / Ofertă</th><th>Preț final</th><th>Ce s-a schimbat</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="supplier">Hidroelectrica</span><div class="offer">Viitor Hidro — ofertă concurențială</div></td>
+            <td><span class="price">1,19 lei/kWh</span></td>
+            <td>Rămâne reperul de preț minim pe piața casnică.</td>
+            <td><span class="tag best">CEL MAI IEFTIN</span></td>
+          </tr>
+          <tr>
+            <td><span class="supplier">PPC</span><div class="offer">Fix Online — ofertă concurențială</div></td>
+            <td><span class="price">1,53 lei/kWh</span></td>
+            <td>Majorat în decembrie 2026.</td>
+            <td><span class="tag up">↑ SCUMPIRE DECEMBRIE</span></td>
+          </tr>
+          <tr>
+            <td><span class="supplier">Serviciu Universal</span><div class="offer">Tarif reglementat de ultimă instanță — minim pe țară</div></td>
+            <td><span class="price">1,93 lei/kWh</span></td>
+            <td>Valabil de la 1 ianuarie 2027, în funcție de furnizor și zonă.</td>
+            <td><span class="tag soon">DE LA 1 IAN 2027</span></td>
+          </tr>
+          <tr>
+            <td><span class="supplier">Serviciu Universal</span><div class="offer">Tarif reglementat de ultimă instanță — maxim pe țară</div></td>
+            <td><span class="price">2,25 lei/kWh</span></td>
+            <td>Cel mai scump scenariu dacă nu alegi o ofertă concurențială.</td>
+            <td><span class="tag soon">DE LA 1 IAN 2027</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;background:var(--surface2);border:1px dashed var(--line);border-radius:14px;padding:16px">
+      <h3 style="margin:0 0 6px;font-size:15px">Furnizori monitorizați, fără preț în acest snapshot</h3>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">E.ON Energie, Electrica Furnizare, ENGIE România și Nova Power &amp; Gas sunt monitorizați pentru anunțuri de scumpire, dar în datele verificate pentru 8 decembrie 2026 nu avem un preț final unic pentru București care să poată fi pus corect în tabel — la acești furnizori prețul diferă pe zonă de distribuție și pe perioadă contractuală. De aceea nu îi comparăm aici cu un preț inventat: verifică oferta exactă pentru adresa ta în comparatorul oficial ANRE / POSF și pe site-ul furnizorului înainte să semnezi.</p>
+      <div class="chips" aria-label="Furnizori monitorizați">
+        <span class="chip">E.ON Energie — monitorizat</span>
+        <span class="chip">Electrica Furnizare — monitorizat</span>
+        <span class="chip">ENGIE România — monitorizat</span>
+        <span class="chip">Nova Power &amp; Gas — monitorizat</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid2">
+      <div class="card inner" id="calculator">
+        <div class="calc" style="margin:-20px -20px 16px;border-radius:0">
+          <h3>Calculator factură</h3>
+          <p>Introdu consumul de pe ultima factură și vezi cât ai plăti la fiecare tarif.</p>
+          <label for="kwh">Consum lunar (kWh)</label>
+          <input id="kwh" type="number" min="0" max="2000" value="150" inputmode="numeric" />
+          <label for="tarif">Tarif (lei/kWh)</label>
+          <select id="tarif">
+            <option value="1.19" selected>1,19 — Hidroelectrica Viitor Hidro</option>
+            <option value="1.53">1,53 — PPC Fix Online</option>
+            <option value="1.93">1,93 — Serviciu Universal (minim, ian 2027)</option>
+            <option value="2.25">2,25 — Serviciu Universal (maxim, ian 2027)</option>
+          </select>
+          <div class="calc-out">
+            <div class="outbox"><div class="v" id="outMonth">179 lei</div><div class="l">Cost / lună la tariful ales</div></div>
+            <div class="outbox"><div class="v" id="outYear">2.142 lei</div><div class="l">Cost / an la același consum</div></div>
+          </div>
+          <div class="diff" id="outDiff">La Hidroelectrica plătești cel mai puțin pentru acest consum.</div>
+        </div>
+        <h3>Exemplu rapid — 150 kWh / lună</h3>
+        <p>Hidroelectrica: <strong>179 lei</strong> • PPC: <strong>230 lei</strong> • Serviciu Universal: <strong>290 – 338 lei</strong>. Diferența anuală între cel mai ieftin și cel mai scump ajunge la <strong>1.908 lei</strong>.</p>
+      </div>
+
+      <div class="card inner">
+        <h3>De ce crește prețul? Semnalul din piața spot</h3>
+        <p>OPCOM — piața pentru ziua următoare — setează prețul la care furnizorii cumpără energia. Când spotul sare, ofertele cu preț fix se scumpesc la următoarea actualizare.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="barcol"><span class="barval">~735 lei/MWh</span><div class="bar old"></div></div>
+          <div class="barcol"><span class="barval">1.998 lei/MWh</span><div class="bar new"></div></div>
+        </div>
+        <div style="display:flex;gap:28px"><div class="barlab" style="flex:1">1–5 dec 2025<br>medie estimată din creșterea raportată</div><div class="barlab" style="flex:1"><strong style="color:var(--red)">1–5 dec 2026 • +172%</strong><br>medie OPCOM raportată</div></div>
+        <p style="margin-top:14px">Nu înseamnă că factura ta crește cu 172% — prețul final include tarife reglementate și taxe — dar explică de ce furnizorii au majorat ofertele în decembrie și de ce serviciul universal urcă în ianuarie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Alerte & calendar scumpiri</h2><p>Doar scumpirile deja anunțate sau intrate în vigoare, nu zvonuri.</p></div>
+    <div class="card timeline">
+      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--red)">● ÎN VIGOARE</span></div><div><h4>PPC majorează Fix Online la 1,53 lei/kWh</h4><p>Clienții noi semnează la noul tarif. Verifică dacă ai clauză de preț fix până la finalul contractului sau dacă majorarea se aplică și contractelor în derulare, conform notificării primite.</p></div></div>
+      <div class="titem"><div class="tdate">1 IAN 2027<br><span style="color:#b54708">● ANUNȚAT</span></div><div><h4>Serviciul universal: 1,93 – 2,25 lei/kWh</h4><p>Se aplică automat dacă nu ai ofertă concurențială. Intervalul depinde de furnizorul de ultimă instanță și de zona de distribuție. Este tariful de evitat dacă poți semna o ofertă concurențială în decembrie.</p></div></div>
+      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--muted)">● CONTEXT</span></div><div><h4>OPCOM la ~1.998 lei/MWh (1–5 dec)</h4><p>Nivelul spot ridicat pune presiune pe toate ofertele care se reînnoiesc în T1 2027. Dacă ai o ofertă bună care expiră curând, verifică din timp condițiile de prelungire.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 class="sec">Cum treci la un tarif mai mic</h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b><h4>Verifică ce ai acum</h4><p>Pe factura curentă caută „preț energie activă" și tipul ofertei: concurențială sau serviciu universal. Notează data de expirare a prețului fix.</p></div>
+      <div class="step"><b>2</b><h4>Compară pe adresa ta</h4><p>Prețul final diferă pe zone de distribuție. Folosește comparatorul de mai sus ca reper, apoi confirmă prețul exact pentru locul de consum.</p></div>
+      <div class="step"><b>3</b><h4>Semnează fără întrerupere</h4><p>Schimbarea furnizorului este gratuită și nu întrerupe alimentarea. Noul furnizor se ocupă de formalități; contorul și rețeaua rămân aceleași.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="gh">
+      <div>
+        <p class="kicker">Gata pentru GitHub Pages</p>
+        <h2 class="sec" style="font-size:28px">Publică site-ul din repo-ul tău</h2>
+        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">Această pagină este un singur fișier <code>index.html</code>, fără server și fără build — exact ce cere GitHub Pages. Prețurile sunt înghețate la snapshot-ul din <strong>8 decembrie 2026</strong>; pentru prețuri noi, înlocuiești fișierul și faci push.</p>
+        <ol>
+          <li>Încarcă acest <code>index.html</code> în repo-ul <code>WebPowerTrack</code>, pe branch-ul <code>main</code>, în rădăcină.</li>
+          <li>Deschide <strong>Settings → Pages</strong> în GitHub.</li>
+          <li>La <em>Build and deployment</em>, alege <strong>Deploy from a branch</strong> → <code>main</code> / <code>/(root)</code> → Save.</li>
+          <li>În 1–2 minute site-ul e live la adresa de GitHub Pages a repo-ului.</li>
+        </ol>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;justify-content:center">
+        <a class="btn btn-dark" href="https://github.com/mih4ipop4-bot/WebPowerTrack" target="_blank" rel="noopener" style="background:#0c1526;color:#fff">Deschide repo-ul WebPowerTrack ↗</a>
+        <a class="btn" href="#comparator" style="border-color:var(--line);color:var(--ink);background:var(--surface)">Înapoi la comparator</a>
+        <p style="font-size:13px;color:var(--muted);margin:4px 0 0">Sfat: păstrează numele fișierului <code>index.html</code> — GitHub Pages îl servește automat ca pagină principală.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="padding-left:0;padding-right:0">
+      <p style="margin:0">Surse pentru snapshot-ul din 8 decembrie 2026: oferte publice Hidroelectrica și PPC, tarife de serviciu universal anunțate pentru 1 ianuarie 2027 și media pieței spot OPCOM pentru 1–5 decembrie 2026 (~1.998 lei/MWh, +172% față de 2025). Prețurile finale variază în funcție de zona de distribuție — verifică întotdeauna oferta pentru adresa exactă înainte de semnare. Pagină statică pregătită pentru GitHub Pages.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+  var kwhEl = document.getElementById('kwh');
+  var tarifEl = document.getElementById('tarif');
+  var outMonth = document.getElementById('outMonth');
+  var outYear = document.getElementById('outYear');
+  var outDiff = document.getElementById('outDiff');
+  function fmt(n){ return n.toLocaleString('ro-RO',{maximumFractionDigits:0}) + ' lei'; }
+  function calc(){
+    var kwh = parseFloat(kwhEl.value) || 0;
+    if(kwh < 0) kwh = 0;
+    var tarif = parseFloat(tarifEl.value) || 0;
+    var month = kwh * tarif;
+    var year = month * 12;
+    var cheapest = kwh * 1.19;
+    outMonth.textContent = fmt(month);
+    outYear.textContent = fmt(year);
+    if(tarif <= 1.19){
+      outDiff.textContent = 'La Hidroelectrica (1,19 lei/kWh) plătești cel mai puțin pentru acest consum.';
+    } else {
+      var diff = month - cheapest;
+      var diffYear = diff * 12;
+      outDiff.textContent = 'Ai plăti cu ' + fmt(diff) + ' / lună mai mult decât la 1,19 lei/kWh — adică ' + fmt(diffYear) + ' / an în plus la același consum.';
+    }
+  }
+  kwhEl.addEventListener('input', calc);
+  tarifEl.addEventListener('change', calc);
+  calc();
+</script>
+</body>
+</html>
