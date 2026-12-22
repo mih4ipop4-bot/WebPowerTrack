@@ -60,6 +60,12 @@
   .alert h2{margin:0;font-size:18px;line-height:1.3}
   .alert p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
   .alert-price{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;white-space:nowrap}
+  .alert.anre{background:#fffaeb;border-color:#fedf89}
+  .alert.anre .alert-badge{background:var(--yellow);color:#111827}
+  .alert ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+  .alert li+li{margin-top:4px}
+  .alert-price small{display:block;font-family:"Public Sans",system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:4px;white-space:normal}
+  @media(prefers-color-scheme: dark){.alert.anre{background:#2a2108;border-color:#6b5510}}
   /* Stats */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 0}
   @media(max-width:700px){.stats{grid-template-columns:1fr}}
@@ -154,7 +160,7 @@
 <body>
 <div class="topstrip">
   <div class="wrap">
-    <p>Snapshot prețuri: <strong>8 decembrie 2026</strong> • Oltenia • Zona Distribuție Energie Oltenia • Prețuri finale cu taxe, pentru consum casnic</p>
+    <p>Snapshot prețuri curente: <strong>8 decembrie 2026</strong> • Actualizare tarife finale ANRE: <strong>22 decembrie 2026</strong> • Oltenia • Zona Distribuție Energie Oltenia • Prețuri finale cu taxe, pentru consum casnic</p>
     <a class="pill" href="https://github.com/mih4ipop4-bot/WebPowerTrack" target="_blank" rel="noopener"><span class="dot"></span> Repo GitHub Pages: WebPowerTrack ↗</a>
   </div>
 </div>
@@ -175,8 +181,22 @@
         <p class="label">Cel mai ieftin acum — Oltenia</p>
         <div class="big-price">1,21 <span>lei / kWh</span></div>
         <p><strong>Hidroelectrica — Viitor Hidro</strong><br>Preț final cu toate taxele, în zona Distribuție Energie Oltenia (1,2067 lei/kWh). La 150 kWh / lună înseamnă ~181 lei, față de ~258 lei la Serviciul Universal al furnizorului local, Premier Energy.</p>
-        <p style="margin-top:14px;font-size:12.5px;opacity:.75">Verificat 8 dec 2026 • Preț pentru Oltenia, nu pentru București — tariful de distribuție DEO este 0,33325 lei/kWh.</p>
+        <p style="margin-top:14px;font-size:12.5px;opacity:.75">Verificat 8 dec 2026 • Preț pentru Oltenia, nu pentru București — în decembrie, tariful de distribuție DEO este 0,33325 lei/kWh; de la 1 ianuarie 2027 devine 0,36497 lei/kWh fără TVA.</p>
       </div>
+    </div>
+
+    <div class="alert anre" role="alert">
+      <span class="alert-badge">Tarife finale ANRE</span>
+      <div>
+        <h2>De la 1 ianuarie 2027 cresc tarifele de rețea în Oltenia</h2>
+        <p>Ordinele finale au fost publicate în <strong>Monitorul Oficial nr. 1041 din 21 decembrie 2026</strong>. Prețurile curente din decembrie din comparator și calculator rămân neschimbate până la intrarea în vigoare a noilor tarife.</p>
+        <ul>
+          <li><strong>Distribuție Energie Oltenia:</strong> 364,97 lei/MWh fără TVA, +9,5% — Ordinul ANRE nr. 75/2026.</li>
+          <li><strong>Transelectrica, componenta TL:</strong> 40,19 lei/MWh fără TVA, +10,3% — Ordinul ANRE nr. 78/2026.</li>
+          <li><strong>Prețuri indicative Hidroelectrica</strong>, dacă energia activă rămâne neschimbată: Viitor Hidro ~1,25 lei/kWh și Hidrofix ~1,29 lei/kWh.</li>
+        </ul>
+      </div>
+      <div class="alert-price">+3,9 bani/kWh<small>efect aproximativ pe factură, cu TVA</small></div>
     </div>
 
     <div class="alert" role="alert">
@@ -253,7 +273,7 @@
     </div>
     <div class="steps">
       <div class="step"><b style="font-size:12px;letter-spacing:.02em">PE</b><h4>Premier Energy Furnizare — furnizorul local</h4><p><strong>Fosta CEZ Vânzare</strong>, furnizorul tradițional al Olteniei, cu sediul în <strong>Craiova, Calea Severinului nr. 97, jud. Dolj</strong> și centru de relații în Târgu Jiu, Str. Depozitelor nr. 2, jud. Gorj. De la el cumperi dacă ai rămas pe oferta istorică a zonei: oferta curentă concurențială, PE Rezidențial Online, e 1,57 lei/kWh în zona DEO, dar Serviciul Universal urcă la 1,72 lei/kWh.</p></div>
-      <div class="step"><b style="font-size:11px;letter-spacing:.02em">DEO</b><h4>Distribuție Energie Oltenia — rețeaua locală</h4><p>Operatorul de distribuție pentru <strong>Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman</strong>. Nu îți vinde energie și nu îl poți schimba — îți aduce curentul, orice furnizor ai alege. Tariful lui de distribuție la joasă tensiune este <strong>0,33325 lei/kWh</strong> și este singurul din țară care <strong>scade în 2026, cu 8,32%</strong>.</p></div>
+      <div class="step"><b style="font-size:11px;letter-spacing:.02em">DEO</b><h4>Distribuție Energie Oltenia — rețeaua locală</h4><p>Operatorul de distribuție pentru <strong>Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman</strong>. Nu îți vinde energie și nu îl poți schimba — îți aduce curentul, orice furnizor ai alege. Tariful lui de distribuție la joasă tensiune este <strong>0,33325 lei/kWh în decembrie 2026</strong>, după scăderea cu 8,32% din 2026, dar de la <strong>1 ianuarie 2027 urcă la 0,36497 lei/kWh fără TVA</strong> (364,97 lei/MWh, +9,5%, Ordinul ANRE nr. 75/2026).</p></div>
       <div class="step"><b style="font-size:11px;letter-spacing:.02em">CEO</b><h4>Complexul Energetic Oltenia — producătorul local</h4><p>Producătorul de energie al regiunii, cu termocentralele de la <strong>Rovinari și Turceni (Gorj) și Ișalnița (Dolj)</strong>. Nu vinde direct consumatorilor casnici, dar prețul cu care vinde energia în piață influențează ce plătesc furnizorii — și, mai departe, factura ta.</p></div>
     </div>
     <div class="chips" aria-label="Județe Oltenia">
@@ -284,7 +304,7 @@
             <option value="1.71816">1,72 — Premier Energy Serviciu Universal (Oltenia)</option>
             <option value="1.94623">1,95 — Electrica Serviciu Universal, zona DEO (ian 2027)</option>
           </select>
-          <div class="calc-out">
+          <div class="calc-out" aria-live="polite">
             <div class="outbox"><div class="v" id="outMonth">181 lei</div><div class="l">Cost / lună la tariful ales</div></div>
             <div class="outbox"><div class="v" id="outYear">2.172 lei</div><div class="l">Cost / an la același consum</div></div>
           </div>
@@ -312,8 +332,9 @@
     <div class="card timeline">
       <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--red)">● ÎN VIGOARE</span></div><div><h4>PPC majorează Fix Online la 1,55 lei/kWh în Oltenia</h4><p>Clienții noi din zona DEO semnează la 1,55 lei/kWh, plus abonament 0,99 lei/zi. Verifică dacă ai clauză de preț fix până la finalul contractului sau dacă majorarea se aplică și contractelor în derulare, conform notificării primite.</p></div></div>
       <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--green)">● OFERTĂ LOCALĂ</span></div><div><h4>Premier Energy Furnizare: oferta curentă locală la 1,57 lei/kWh</h4><p>Furnizorul tradițional al Olteniei (fosta CEZ Vânzare, sediu în Craiova) are PE Rezidențial Online la 1,56545 lei/kWh în zona DEO, cu abonament 0,25 lei/zi cu TVA. Vechea ofertă Promo, de 1,25 lei/kWh, a expirat la 30 septembrie 2026. La 150 kWh, oferta curentă înseamnă 235 lei/lună, cu 54 lei peste Hidroelectrica.</p></div></div>
+      <div class="titem"><div class="tdate">1 IAN 2027<br><span style="color:#b54708">● TARIFE FINALE ANRE</span></div><div><h4>Rețeaua se scumpește: distribuție DEO 364,97 lei/MWh, transport TL 40,19 lei/MWh</h4><p>Tarifele finale, fără TVA, au fost publicate în Monitorul Oficial nr. 1041 din 21 decembrie 2026: Distribuție Energie Oltenia +9,5% (Ordinul ANRE nr. 75/2026) și Transelectrica TL +10,3% (Ordinul ANRE nr. 78/2026). Efectul estimat pe factura din Oltenia este de aproximativ <strong>+3,9 bani/kWh cu TVA</strong>. La energie activă neschimbată, prețurile indicative Hidroelectrica devin ~1,25 lei/kWh pentru Viitor Hidro și ~1,29 lei/kWh pentru Hidrofix.</p></div></div>
       <div class="titem"><div class="tdate">1 IAN 2027<br><span style="color:#b54708">● ANUNȚAT</span></div><div><h4>Serviciul universal în Oltenia: 1,72 – 1,95 lei/kWh</h4><p>Se aplică automat dacă nu ai ofertă concurențială: 1,72 lei/kWh la Premier Energy Furnizare și 1,95 lei/kWh la Electrica Furnizare, în zona Distribuție Energie Oltenia. Este tariful de evitat dacă poți semna o ofertă concurențială în decembrie.</p></div></div>
-      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--muted)">● CONTEXT</span></div><div><h4>OPCOM la ~1.998 lei/MWh (1–5 dec) • Tariful DEO scade cu 8,32%</h4><p>Nivelul spot ridicat pune presiune pe toate ofertele care se reînnoiesc în T1 2027. Vestea bună locală: tariful de distribuție al Distribuție Energie Oltenia este singurul din țară care scade în 2026 — de la 0,36353 la 0,33325 lei/kWh — ceea ce mai taie puțin din presiunea pe facturile din regiune.</p></div></div>
+      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--muted)">● CONTEXT</span></div><div><h4>OPCOM la ~1.998 lei/MWh (1–5 dec) • Tariful DEO scade cu 8,32%</h4><p>Nivelul spot ridicat pune presiune pe toate ofertele care se reînnoiesc în T1 2027. În 2026 tariful de distribuție al Distribuție Energie Oltenia a scăzut de la 0,36353 la 0,33325 lei/kWh, dar avantajul se inversează de la 1 ianuarie 2027, când tariful final ANRE urcă la 0,36497 lei/kWh fără TVA.</p></div></div>
     </div>
   </section>
 
@@ -331,7 +352,7 @@
       <div>
         <p class="kicker">Gata pentru GitHub Pages</p>
         <h2 class="sec" style="font-size:28px">Publică site-ul din repo-ul tău</h2>
-        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">Această pagină este un singur fișier <code>index.html</code>, fără server și fără build — exact ce cere GitHub Pages. Prețurile sunt înghețate la snapshot-ul din <strong>8 decembrie 2026</strong>; pentru prețuri noi, înlocuiești fișierul și faci push.</p>
+        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">Această pagină este un singur fișier <code>index.html</code>, fără server și fără build — exact ce cere GitHub Pages. Prețurile curente sunt înghețate la snapshot-ul din <strong>8 decembrie 2026</strong>, iar alerta cu tarifele finale ANRE pentru 1 ianuarie 2027 este actualizată la <strong>22 decembrie 2026</strong>; pentru prețuri noi, înlocuiești fișierul și faci push.</p>
         <ol>
           <li>Încarcă acest <code>index.html</code> în repo-ul <code>WebPowerTrack</code>, pe branch-ul <code>main</code>, în rădăcină.</li>
           <li>Deschide <strong>Settings → Pages</strong> în GitHub.</li>
@@ -349,38 +370,61 @@
 
   <footer>
     <div class="wrap" style="padding-left:0;padding-right:0">
-      <p style="margin:0">Surse pentru snapshot-ul din 8 decembrie 2026, toate pentru zona Distribuție Energie Oltenia: Hidroelectrica Viitor Hidro 1,2067 lei/kWh și Hidrofix 1,25065 lei/kWh; Premier Energy Furnizare — PE Rezidențial Online 1,56545 lei/kWh și Serviciu Universal 1,71816 lei/kWh; PPC Fix Online 1,55 lei/kWh (ofertă valabilă 1–31 dec 2026); Electrica Furnizare Serviciu Universal 1,94623 lei/kWh pentru zona DEO, 1 ian – 31 mar 2027; tarif de distribuție DEO 0,33325 lei/kWh; media pieței spot OPCOM pentru 1–5 decembrie 2026 (~1.998 lei/MWh, +172% față de 2025). Verifică întotdeauna oferta pentru adresa exactă înainte de semnare. Pagină statică pregătită pentru GitHub Pages.</p>
+      <p style="margin:0">Surse pentru snapshot-ul din 8 decembrie 2026, toate pentru zona Distribuție Energie Oltenia: Hidroelectrica Viitor Hidro 1,2067 lei/kWh și Hidrofix 1,25065 lei/kWh; Premier Energy Furnizare — PE Rezidențial Online 1,56545 lei/kWh și Serviciu Universal 1,71816 lei/kWh; PPC Fix Online 1,55 lei/kWh (ofertă valabilă 1–31 dec 2026); Electrica Furnizare Serviciu Universal 1,94623 lei/kWh pentru zona DEO, 1 ian – 31 mar 2027; tarif de distribuție DEO în decembrie 0,33325 lei/kWh; tarife finale ANRE de la 1 ianuarie 2027, publicate în Monitorul Oficial nr. 1041 din 21 decembrie 2026 — Distribuție Energie Oltenia 364,97 lei/MWh fără TVA (+9,5%, Ordinul ANRE nr. 75/2026) și Transelectrica TL 40,19 lei/MWh fără TVA (+10,3%, Ordinul ANRE nr. 78/2026), cu efect aproximativ +3,9 bani/kWh cu TVA și prețuri indicative Hidroelectrica Viitor Hidro ~1,25 lei/kWh și Hidrofix ~1,29 lei/kWh la energie activă neschimbată; media pieței spot OPCOM pentru 1–5 decembrie 2026 (~1.998 lei/MWh, +172% față de 2025). Verifică întotdeauna oferta pentru adresa exactă înainte de semnare. Pagină statică pregătită pentru GitHub Pages.</p>
     </div>
   </footer>
 </div>
 
 <script>
+(function () {
   var kwhEl = document.getElementById('kwh');
   var tarifEl = document.getElementById('tarif');
   var outMonth = document.getElementById('outMonth');
   var outYear = document.getElementById('outYear');
   var outDiff = document.getElementById('outDiff');
-  function fmt(n){ return n.toLocaleString('ro-RO',{maximumFractionDigits:0}) + ' lei'; }
-  function calc(){
-    var kwh = parseFloat(kwhEl.value) || 0;
-    if(kwh < 0) kwh = 0;
-    var tarif = parseFloat(tarifEl.value) || 0;
+  if (!kwhEl || !tarifEl || !outMonth || !outYear || !outDiff) return;
+
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ro-RO') + ' lei';
+  }
+
+  function parseNumber(value) {
+    var n = parseFloat(String(value == null ? '' : value).replace(',', '.'));
+    return isFinite(n) ? n : 0;
+  }
+
+  function calc() {
+    var kwh = parseNumber(kwhEl.value);
+    if (kwh < 0) kwh = 0;
+    var tarif = parseNumber(tarifEl.value);
     var month = kwh * tarif;
     var year = month * 12;
     var cheapest = kwh * 1.2067;
+
     outMonth.textContent = fmt(month);
     outYear.textContent = fmt(year);
-    if(tarif <= 1.2067){
+
+    if (tarif <= 1.2067) {
       outDiff.textContent = 'La Hidroelectrica (1,21 lei/kWh în Oltenia) plătești cel mai puțin pentru acest consum.';
     } else {
       var diff = month - cheapest;
-      var diffYear = diff * 12;
-      outDiff.textContent = 'Ai plăti cu ' + fmt(diff) + ' / lună mai mult decât la 1,21 lei/kWh (Hidroelectrica, Oltenia) — adică ' + fmt(diffYear) + ' / an în plus la același consum.';
+      outDiff.textContent = 'Ai plăti cu ' + fmt(diff) + ' / lună mai mult decât la 1,21 lei/kWh (Hidroelectrica, Oltenia) — adică ' + fmt(diff * 12) + ' / an în plus la același consum.';
     }
   }
-  kwhEl.addEventListener('input', calc);
-  tarifEl.addEventListener('change', calc);
+
+  // Recalculează imediat la fiecare tastare, ștergere, lipire sau
+  // schimbare cu săgețile câmpului numeric, nu doar la ieșirea din câmp.
+  ['input', 'change', 'keyup', 'paste'].forEach(function (eventName) {
+    kwhEl.addEventListener(eventName, calc);
+  });
+
+  // Recalculează imediat și la schimbarea furnizorului/tarifului.
+  ['input', 'change'].forEach(function (eventName) {
+    tarifEl.addEventListener(eventName, calc);
+  });
+
   calc();
+})();
 </script>
 </body>
 </html>
