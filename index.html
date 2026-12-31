@@ -1,14 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ro">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>Prețuri Energie Electrică — Oltenia | Comparator & Alerte Scumpiri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+<title>Prețuri Energie Electrică — Oltenia | Comparator &amp; Alerte Scumpiri</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -187,338 +188,203 @@
   footer{padding:28px 0 36px;color:var(--muted);font-size:13px}
   footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 </style>
+<style>
+:root{--bg:#f3f6f5;--surface:#fff;--surface2:#eaf1ef;--ink:#10231f;--muted:#526863;--line:#d3e0dc;--blue:#00695c;--yellow:#ffc83d;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1715;--surface:#12231f;--surface2:#172c27;--ink:#e9f4f1;--muted:#9ab5ae;--line:#294740;--blue:#5fd3bd}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+section{scroll-margin-top:64px}
+h1,h2{letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.quick{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+.quick a{white-space:nowrap;padding:6px 14px;border-radius:99px;background:var(--surface2);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.stale{background:#ffc83d;color:#231a00;padding:10px 16px;text-align:center;font-weight:600}
+#calculator .calc{background:#0d2b25;color:#fff;padding:22px}
+#calculator .calc p,#calculator .calc label,#calculator .calc .l{color:#c5ded8}
+#kwhR{width:100%;accent-color:#ffc83d;margin:10px 0}
+#calculator .v{color:#ffc83d;font-size:2rem;font-variant-numeric:tabular-nums}
+#rank{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+#rank button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;color:#fff;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #2d564d;border-radius:10px;cursor:pointer;background:linear-gradient(#1f6a59,#1f6a59) left/var(--w) 100% no-repeat}
+#rank button[aria-pressed=true]{border-color:#ffc83d;box-shadow:inset 0 0 0 1px #ffc83d}
+#rank strong{white-space:nowrap}
+.grid2{grid-template-columns:1fr!important}
+</style>
+<style id="glass">
+:root{--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.75)}
+@media (prefers-color-scheme:dark){:root{--glass:rgba(14,32,36,.55);--edge:rgba(255,255,255,.14)}}
+html{background:var(--bg)}
+body{background:transparent!important;min-height:100vh}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;background:
+radial-gradient(38vmax at 15% 18%,rgba(0,188,160,.55),transparent 70%),
+radial-gradient(34vmax at 88% 30%,rgba(255,190,50,.5),transparent 70%),
+radial-gradient(42vmax at 45% 88%,rgba(60,120,255,.4),transparent 70%),var(--bg)}
+.hero,.card,.step,.quick,.chips>*,.gh,.offer{background:var(--glass)!important;color:var(--ink);border:1px solid var(--edge)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 10px 30px rgba(0,30,30,.14)}
+.hero,.card,.step{border-radius:22px!important}
+.hero{padding:24px;margin:18px auto}
+.hero h1,.hero p{color:var(--ink)!important}
+#calculator .calc{background:rgba(6,40,34,.74)!important;border-radius:22px!important;margin:-20px!important}
+#rank button{background-color:rgba(255,255,255,.08)}
+#calculator input[type=number],#calculator select{background:rgba(255,255,255,.92);color:#10231f;border:1px solid #fff;border-radius:10px;padding:8px;width:100%}
+table td,table th{padding:10px 8px;border-bottom:1px solid var(--edge)}
+.stale{background:rgba(255,200,61,.92)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero,.card,.step,.quick{background:var(--surface)!important}}
+@media (prefers-reduced-transparency:reduce){.hero,.card,.step,.quick{background:var(--surface)!important;backdrop-filter:none}}
+</style>
 </head>
 <body>
-<div class="topstrip">
-  <div class="wrap">
-    <p>Snapshot prețuri curente: <strong>8 decembrie 2026</strong> • Actualizare tarife finale ANRE: <strong>22 decembrie 2026</strong> • Oltenia • Zona Distribuție Energie Oltenia • Prețuri finale cu taxe, pentru consum casnic</p>
-    <a class="pill" href="https://github.com/mih4ipop4-bot/WebPowerTrack" target="_blank" rel="noopener"><span class="dot"></span> Repo GitHub Pages: WebPowerTrack ↗</a>
-  </div>
-</div>
-
+<div class="stale" role="note">Prețuri pentru ianuarie 2027, preluate din presă la 31 decembrie 2026. Verifică oferta în comparatorul ANRE înainte de a semna.</div>
+<nav aria-label="Secțiuni" class="quick"><a href="#calculator">Calculator</a><a href="#comparator">Oferte</a><a href="#furnizori-locali">Furnizori</a><a href="#schimbare-furnizor">Schimbare furnizor</a></nav>
 <div class="wrap">
-  <div class="hero">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker">Oltenia • Energie electrică • Decembrie 2026</p>
-        <h1>Cât plătești<br>de fapt<br>pentru <em>curent</em><br>în Oltenia?</h1>
-        <p class="lead">Comparatorul pentru județele <strong>Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman</strong> — zona Distribuție Energie Oltenia — cu furnizorul local Premier Energy Furnizare (fosta CEZ Vânzare), alertele de scumpire deja anunțate și calculatorul de factură. <strong>Cel mai mic preț rămâne la Hidroelectrica — oferta curentă a furnizorului local, PE Rezidențial Online, este la 1,57 lei/kWh.</strong></p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-          <a class="btn btn-dark" href="#comparator" style="background:var(--ink);color:var(--bg)">Vezi comparatorul ↓</a>
-          <a class="btn btn-yellow" href="#calculator">Calculează factura →</a>
-          <a class="btn" href="#schimbare-furnizor" style="border-color:var(--line);color:var(--ink);background:var(--surface)">Cum schimbi furnizorul ↓</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <p class="label">Cel mai ieftin acum — Oltenia</p>
-        <div class="big-price">1,21 <span>lei / kWh</span></div>
-        <p><strong>Hidroelectrica — Viitor Hidro</strong><br>Preț final cu toate taxele, în zona Distribuție Energie Oltenia (1,2067 lei/kWh). La 150 kWh / lună înseamnă ~181 lei, față de ~258 lei la Serviciul Universal al furnizorului local, Premier Energy.</p>
-        <p style="margin-top:14px;font-size:12.5px;opacity:.75">Verificat 8 dec 2026 • Preț pentru Oltenia, nu pentru București — în decembrie, tariful de distribuție DEO este 0,33325 lei/kWh; de la 1 ianuarie 2027 devine 0,36497 lei/kWh fără TVA.</p>
-      </div>
-    </div>
-
-    <div class="alert anre" role="alert">
-      <span class="alert-badge">Tarife finale ANRE</span>
-      <div>
-        <h2>De la 1 ianuarie 2027 cresc tarifele de rețea în Oltenia</h2>
-        <p>Ordinele finale au fost publicate în <strong>Monitorul Oficial nr. 1041 din 21 decembrie 2026</strong>. Prețurile curente din decembrie din comparator și calculator rămân neschimbate până la intrarea în vigoare a noilor tarife.</p>
-        <ul>
-          <li><strong>Distribuție Energie Oltenia:</strong> 364,97 lei/MWh fără TVA, +9,5% — Ordinul ANRE nr. 75/2026.</li>
-          <li><strong>Transelectrica, componenta TL:</strong> 40,19 lei/MWh fără TVA, +10,3% — Ordinul ANRE nr. 78/2026.</li>
-          <li><strong>Prețuri indicative Hidroelectrica</strong>, dacă energia activă rămâne neschimbată: Viitor Hidro ~1,25 lei/kWh și Hidrofix ~1,29 lei/kWh.</li>
-        </ul>
-      </div>
-      <div class="alert-price">+3,9 bani/kWh<small>efect aproximativ pe factură, cu TVA</small></div>
-    </div>
-
-    <div class="alert" role="alert">
-      <span class="alert-badge">Scumpire anunțată</span>
-      <div>
-        <h2>În Oltenia, serviciul universal rămâne scump și în 2027</h2>
-        <p>Dacă nu ai o ofertă concurențială activă, rămâi la serviciul universal: <strong>1,72 lei/kWh la Premier Energy Furnizare</strong>, furnizorul tradițional al Olteniei, și <strong>1,95 lei/kWh la Electrica Furnizare</strong> în zona Distribuție Energie Oltenia, de la 1 ianuarie 2027.</p>
-      </div>
-      <div class="alert-price">1,72 – 1,95 lei/kWh</div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n red">+172%</div><p><strong>Piața spot OPCOM</strong> — media 1–5 dec 2026 a fost ~1.998 lei/MWh, față de aceeași perioadă din 2025. Presiunea se vede deja în oferte, inclusiv în Oltenia.</p></div>
-      <div class="stat"><div class="n">1,57 lei</div><p><strong>Premier Energy — furnizorul local</strong> — PE Rezidențial Online, oferta curentă în zona DEO: cu 0,36 lei/kWh peste Hidroelectrica, adică +54 lei la fiecare 150 kWh consumați, plus abonament 0,25 lei/zi cu TVA.</p></div>
-      <div class="stat"><div class="n green">−111 lei</div><p><strong>Economie lunară posibilă</strong> la 150 kWh dacă treci de la 1,95 lei (Electrica, serviciu universal în zona DEO) la 1,21 lei (Hidroelectrica).</p></div>
-    </div>
-  </div>
-
-  <section id="comparator">
-    <div class="sec-head">
-      <h2 class="sec">Comparator Oltenia — oferte cu preț verificat</h2>
-      <p>Preț final în lei/kWh, cu transport, distribuție, taxe și TVA incluse. Zona de referință: <strong>Distribuție Energie Oltenia</strong> — Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman. Tabelul include doar ofertele al căror preț final pentru această zonă a fost verificat pentru snapshot-ul din 8 decembrie 2026.</p>
-    </div>
-    <div class="card table-wrap">
-      <table aria-label="Comparator prețuri energie electrică Oltenia">
-        <thead><tr><th>Furnizor / Ofertă</th><th>Preț final — Oltenia</th><th>Ce s-a schimbat</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><span class="supplier">Hidroelectrica</span><div class="offer">Viitor Hidro — ofertă concurențială • 1,2067 lei/kWh în zona DEO</div></td>
-            <td><span class="price">1,21 lei/kWh</span></td>
-            <td>Rămâne reperul de preț minim și în Oltenia.</td>
-            <td><span class="tag best">CEL MAI IEFTIN</span></td>
-          </tr>
-          <tr>
-            <td><span class="supplier">Hidroelectrica</span><div class="offer">Hidrofix — ofertă concurențială cu preț activ fix 12 luni • 1,25065 lei/kWh în zona DEO</div></td>
-            <td><span class="price">1,25 lei/kWh</span></td>
-            <td>Alternativa cu garanție de preț pe 12 luni, sub oferta curentă Premier Energy din Oltenia.</td>
-            <td><span class="tag best">PREȚ FIX 12 LUNI</span></td>
-          </tr>
-          <tr>
-            <td><span class="supplier">PPC</span><div class="offer">Fix Online — ofertă concurențială • plus abonament 0,99 lei/zi cu TVA</div></td>
-            <td><span class="price">1,55 lei/kWh</span></td>
-            <td>În Oltenia costă 1,55 lei/kWh, față de 1,53 lei/kWh în București — diferența vine din tariful de distribuție DEO.</td>
-            <td><span class="tag up">↑ SCUMPIRE DECEMBRIE</span></td>
-          </tr>
-          <tr>
-            <td><span class="supplier">Premier Energy Furnizare</span><div class="offer">PE Rezidențial Online — furnizorul local, fosta CEZ Vânzare • oferta curentă, plus abonament 0,25 lei/zi cu TVA</div></td>
-            <td><span class="price">1,57 lei/kWh</span></td>
-            <td>Oferta curentă a furnizorului local: 1,56545 lei/kWh în zona DEO — înlocuiește Promo-ul de 1,25 lei/kWh, expirat la 30.09.2026.</td>
-            <td><span class="tag local">◆ FURNIZOR LOCAL — CRAIOVA</span></td>
-          </tr>
-          <tr>
-            <td><span class="supplier">Premier Energy Furnizare</span><div class="offer">Serviciu Universal — furnizorul tradițional al Olteniei • 1,71816 lei/kWh în zona DEO</div></td>
-            <td><span class="price">1,72 lei/kWh</span></td>
-            <td>Tariful la care rămâi automat dacă ești client Premier Energy fără ofertă concurențială activă.</td>
-            <td><span class="tag local">◆ LOCAL — SERVICIU UNIVERSAL</span></td>
-          </tr>
-          <tr>
-            <td><span class="supplier">Electrica Furnizare</span><div class="offer">Serviciu Universal — tarif pentru zona Distribuție Energie Oltenia • 1,94623 lei/kWh</div></td>
-            <td><span class="price">1,95 lei/kWh</span></td>
-            <td>Valabil 1 ianuarie – 31 martie 2027 în zona DEO. Cel mai scump scenariu din tabel pentru un consumator din Oltenia.</td>
-            <td><span class="tag soon">DE LA 1 IAN 2027</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Abonamentele zilnice (Premier Energy Rezidențial Online: 0,25 lei/zi cu TVA; PPC Fix Online: 0,99 lei/zi cu TVA) se adaugă la costul pe kWh de mai sus și nu sunt incluse în calculatorul de mai jos. E.ON Energie, ENGIE România și Nova Power &amp; Gas rămân monitorizați, dar fără un preț final verificat pentru zona DEO în acest snapshot nu îi punem în tabel cu un tarif presupus — verifică oferta exactă pentru adresa ta în comparatorul oficial ANRE / POSF.</p>
-  </section>
-
-  <section id="furnizori-locali">
-    <div class="sec-head">
-      <h2 class="sec">Furnizorii locali din Oltenia</h2>
-      <p>Cine îți vinde curentul, cine ți-l aduce pe rețea și cine îl produce în regiune — trei roluri diferite, care apar toate pe factură sau în spatele ei.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><b style="font-size:12px;letter-spacing:.02em">PE</b><h4>Premier Energy Furnizare — furnizorul local</h4><p><strong>Fosta CEZ Vânzare</strong>, furnizorul tradițional al Olteniei, cu sediul în <strong>Craiova, Calea Severinului nr. 97, jud. Dolj</strong> și centru de relații în Târgu Jiu, Str. Depozitelor nr. 2, jud. Gorj. De la el cumperi dacă ai rămas pe oferta istorică a zonei: oferta curentă concurențială, PE Rezidențial Online, e 1,57 lei/kWh în zona DEO, dar Serviciul Universal urcă la 1,72 lei/kWh.</p></div>
-      <div class="step"><b style="font-size:11px;letter-spacing:.02em">DEO</b><h4>Distribuție Energie Oltenia — rețeaua locală</h4><p>Operatorul de distribuție pentru <strong>Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman</strong>. Nu îți vinde energie și nu îl poți schimba — îți aduce curentul, orice furnizor ai alege. Tariful lui de distribuție la joasă tensiune este <strong>0,33325 lei/kWh în decembrie 2026</strong>, după scăderea cu 8,32% din 2026, dar de la <strong>1 ianuarie 2027 urcă la 0,36497 lei/kWh fără TVA</strong> (364,97 lei/MWh, +9,5%, Ordinul ANRE nr. 75/2026).</p></div>
-      <div class="step"><b style="font-size:11px;letter-spacing:.02em">CEO</b><h4>Complexul Energetic Oltenia — producătorul local</h4><p>Producătorul de energie al regiunii, cu termocentralele de la <strong>Rovinari și Turceni (Gorj) și Ișalnița (Dolj)</strong>. Nu vinde direct consumatorilor casnici, dar prețul cu care vinde energia în piață influențează ce plătesc furnizorii — și, mai departe, factura ta.</p></div>
-    </div>
-    <div class="chips" aria-label="Județe Oltenia">
-      <span class="chip">Dolj — Craiova</span>
-      <span class="chip">Gorj — Târgu Jiu</span>
-      <span class="chip">Mehedinți — Drobeta-Turnu Severin</span>
-      <span class="chip">Olt — Slatina</span>
-      <span class="chip">Vâlcea — Râmnicu Vâlcea</span>
-      <span class="chip">Argeș — Pitești</span>
-      <span class="chip">Teleorman — Alexandria</span>
-    </div>
-  </section>
-
-  <section>
-    <div class="grid2">
-      <div class="card inner" id="calculator">
-        <div class="calc" style="margin:-20px -20px 16px;border-radius:0">
-          <h3>Calculator factură — Oltenia</h3>
-          <p>Introdu consumul de pe ultima factură și vezi cât ai plăti la fiecare tarif din zona Distribuție Energie Oltenia. Fără abonamentele zilnice, unde oferta le are.</p>
-          <label for="kwh">Consum lunar (kWh)</label>
-          <input id="kwh" type="number" min="0" max="2000" value="150" inputmode="numeric" />
-          <label for="tarif">Tarif Oltenia (lei/kWh)</label>
-          <select id="tarif">
-            <option value="1.2067" selected>1,21 — Hidroelectrica Viitor Hidro (Oltenia)</option>
-            <option value="1.25065">1,25 — Hidroelectrica Hidrofix (Oltenia)</option>
-            <option value="1.55">1,55 — PPC Fix Online (Oltenia)</option>
-            <option value="1.56545">1,57 — Premier Energy Rezidențial Online, local (Oltenia)</option>
-            <option value="1.71816">1,72 — Premier Energy Serviciu Universal (Oltenia)</option>
-            <option value="1.94623">1,95 — Electrica Serviciu Universal, zona DEO (ian 2027)</option>
-          </select>
-          <div class="calc-out" aria-live="polite">
-            <div class="outbox"><div class="v" id="outMonth">181 lei</div><div class="l">Cost / lună la tariful ales</div></div>
-            <div class="outbox"><div class="v" id="outYear">2.172 lei</div><div class="l">Cost / an la același consum</div></div>
-          </div>
-          <div class="diff" id="outDiff">La Hidroelectrica plătești cel mai puțin pentru acest consum.</div>
-        </div>
-        <h3>Exemplu rapid — 150 kWh / lună, în Oltenia</h3>
-        <p>Hidroelectrica Viitor Hidro: <strong>181 lei</strong> • PPC: <strong>233 lei</strong> • Premier Energy Rezidențial Online (local): <strong>235 lei</strong> • Premier Energy Serviciu Universal: <strong>258 lei</strong> • Electrica Serviciu Universal în zona DEO: <strong>292 lei</strong>. Diferența anuală între cel mai ieftin și cel mai scump tarif din Oltenia ajunge la <strong>1.331 lei</strong>.</p>
-      </div>
-
-      <div class="card inner">
-        <h3>De ce crește prețul? Semnalul din piața spot</h3>
-        <p>OPCOM — piața pentru ziua următoare — setează prețul la care furnizorii cumpără energia. Când spotul sare, ofertele cu preț fix se scumpesc la următoarea actualizare.</p>
-        <div class="bars" aria-hidden="true">
-          <div class="barcol"><span class="barval">~735 lei/MWh</span><div class="bar old"></div></div>
-          <div class="barcol"><span class="barval">1.998 lei/MWh</span><div class="bar new"></div></div>
-        </div>
-        <div style="display:flex;gap:28px"><div class="barlab" style="flex:1">1–5 dec 2025<br>medie estimată din creșterea raportată</div><div class="barlab" style="flex:1"><strong style="color:var(--red)">1–5 dec 2026 • +172%</strong><br>medie OPCOM raportată</div></div>
-        <p style="margin-top:14px">Nu înseamnă că factura ta crește cu 172% — prețul final include tarife reglementate și taxe — dar explică de ce furnizorii au majorat ofertele în decembrie și de ce serviciul universal urcă în ianuarie.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2 class="sec">Alerte & calendar scumpiri — Oltenia</h2><p>Doar scumpirile deja anunțate sau intrate în vigoare, nu zvonuri.</p></div>
-    <div class="card timeline">
-      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--red)">● ÎN VIGOARE</span></div><div><h4>PPC majorează Fix Online la 1,55 lei/kWh în Oltenia</h4><p>Clienții noi din zona DEO semnează la 1,55 lei/kWh, plus abonament 0,99 lei/zi. Verifică dacă ai clauză de preț fix până la finalul contractului sau dacă majorarea se aplică și contractelor în derulare, conform notificării primite.</p></div></div>
-      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--green)">● OFERTĂ LOCALĂ</span></div><div><h4>Premier Energy Furnizare: oferta curentă locală la 1,57 lei/kWh</h4><p>Furnizorul tradițional al Olteniei (fosta CEZ Vânzare, sediu în Craiova) are PE Rezidențial Online la 1,56545 lei/kWh în zona DEO, cu abonament 0,25 lei/zi cu TVA. Vechea ofertă Promo, de 1,25 lei/kWh, a expirat la 30 septembrie 2026. La 150 kWh, oferta curentă înseamnă 235 lei/lună, cu 54 lei peste Hidroelectrica.</p></div></div>
-      <div class="titem"><div class="tdate">1 IAN 2027<br><span style="color:#b54708">● TARIFE FINALE ANRE</span></div><div><h4>Rețeaua se scumpește: distribuție DEO 364,97 lei/MWh, transport TL 40,19 lei/MWh</h4><p>Tarifele finale, fără TVA, au fost publicate în Monitorul Oficial nr. 1041 din 21 decembrie 2026: Distribuție Energie Oltenia +9,5% (Ordinul ANRE nr. 75/2026) și Transelectrica TL +10,3% (Ordinul ANRE nr. 78/2026). Efectul estimat pe factura din Oltenia este de aproximativ <strong>+3,9 bani/kWh cu TVA</strong>. La energie activă neschimbată, prețurile indicative Hidroelectrica devin ~1,25 lei/kWh pentru Viitor Hidro și ~1,29 lei/kWh pentru Hidrofix.</p></div></div>
-      <div class="titem"><div class="tdate">1 IAN 2027<br><span style="color:#b54708">● ANUNȚAT</span></div><div><h4>Serviciul universal în Oltenia: 1,72 – 1,95 lei/kWh</h4><p>Se aplică automat dacă nu ai ofertă concurențială: 1,72 lei/kWh la Premier Energy Furnizare și 1,95 lei/kWh la Electrica Furnizare, în zona Distribuție Energie Oltenia. Este tariful de evitat dacă poți semna o ofertă concurențială în decembrie.</p></div></div>
-      <div class="titem"><div class="tdate">DEC 2026<br><span style="color:var(--muted)">● CONTEXT</span></div><div><h4>OPCOM la ~1.998 lei/MWh (1–5 dec) • Tariful DEO scade cu 8,32%</h4><p>Nivelul spot ridicat pune presiune pe toate ofertele care se reînnoiesc în T1 2027. În 2026 tariful de distribuție al Distribuție Energie Oltenia a scăzut de la 0,36353 la 0,33325 lei/kWh, dar avantajul se inversează de la 1 ianuarie 2027, când tariful final ANRE urcă la 0,36497 lei/kWh fără TVA.</p></div></div>
-    </div>
-  </section>
-
-  <section id="schimbare-furnizor">
-    <div class="sec-head">
-      <h2 class="sec">Cum schimbi furnizorul — metode și pași</h2>
-      <p>Ai două căi, ambele gratuite: <strong>singur, online, prin platforma POSF a ANRE</strong>, sau <strong>direct prin furnizorul nou</strong> — pe site-ul lui, la telefon sau la sediu. În ambele cazuri, vechiul furnizor este anunțat automat, fără drumuri la ghișeu.</p>
-    </div>
-
-    <div class="facts" aria-label="Reguli de bază la schimbarea furnizorului">
-      <span class="fact"><strong>0 lei</strong> — taxele de schimbare sunt interzise</span>
-      <span class="fact"><strong>24 de ore</strong> — schimbarea produce efecte în prima zi după, sau la data aleasă de tine</span>
-      <span class="fact"><strong>Fără întrerupere</strong> — alimentarea, contorul și rețeaua DEO rămân aceleași</span>
-      <span class="fact"><strong>42 de zile</strong> — termenul maxim pentru factura finală de la vechiul furnizor</span>
-    </div>
-
-    <h3 class="subhead">Înainte să semnezi — pașii comuni</h3>
-    <div class="steps">
-      <div class="step"><b>1</b><h4>Verifică contractul actual</h4><p>Pe factura curentă caută „preț energie activă", tipul ofertei — concurențială sau serviciu universal — și operatorul de distribuție: în Oltenia trebuie să apară <strong>Distribuție Energie Oltenia</strong>. Dacă ai un contract cu <strong>preț fix pe perioadă determinată</strong>, verifică înainte dacă există un <strong>comision de încetare anticipată</strong> și cât mai ai până la expirare.</p></div>
-      <div class="step"><b>2</b><h4>Compară ofertele pentru Oltenia</h4><p>Folosește comparatorul de mai sus — prețurile sunt deja cele pentru zona DEO (Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș, Teleorman) — apoi confirmă prețul exact pentru locul tău de consum în comparatorul ANRE din platforma POSF. Uită-te și la abonamentul zilnic, durata contractului și dacă prețul e fix sau variabil.</p></div>
-      <div class="step"><b>3</b><h4>Pregătește actele și indexul</h4><p>Ai nevoie de actul de identitate, codul POD de pe factură și indexul autocitit al contorului, de preferat cu fotografie. Detaliile sunt în lista de mai jos — cu ele la îndemână, oricare dintre cele două metode durează câteva minute.</p></div>
-    </div>
-
-    <div class="docs" aria-label="Documente necesare pentru schimbarea furnizorului">
-      <div class="doc"><h4>Act de identitate</h4><p>Al titularului de contract; în POSF îl încarci direct în platformă.</p></div>
-      <div class="doc"><h4>Codul POD</h4><p>Codul unic al locului de consum, de pe ultima factură — după el recunoaște platforma casa ta, nu după adresă.</p></div>
-      <div class="doc"><h4>Index autocitit</h4><p>Citește contorul în ziua semnării și fotografiază-l; indexul stă la baza decontului final.</p></div>
-      <div class="doc"><h4>Drept locativ</h4><p>Eventual o declarație pe propria răspundere privind dreptul de folosință a locuinței (proprietar, chiriaș etc.), dacă ți se cere.</p></div>
-    </div>
-
-    <h3 class="subhead">Alege metoda de schimbare</h3>
-    <div class="methods">
-      <article class="method featured">
-        <div class="method-top"><span class="mnum">Metoda 1 — Online, singur</span><span class="tag best">PLATFORMĂ OFICIALĂ ANRE</span></div>
-        <h3>Prin platforma POSF — posf.ro</h3>
-        <p>POSF este platforma națională unică de schimbare a furnizorului, administrată de ANRE. Faci totul de acasă, fără să depinzi de programul vreunui sediu.</p>
-        <ol>
-          <li><strong>Îți faci cont</strong> pe <a href="https://posf.ro" target="_blank" rel="noopener">posf.ro</a> ca client final, cu adresa de e-mail; primești un cod de verificare și îți alegi parola.</li>
-          <li><strong>Adaugi locul de consum</strong> cu codul POD de pe factură; platforma îți arată furnizorul și contractul actual.</li>
-          <li><strong>Alegi oferta</strong> din comparatorul ANRE integrat în platformă și confirmi selecția.</li>
-          <li><strong>Încarci documentele:</strong> actul de identitate și indexul autocitit al contorului, cu fotografia contorului din acea zi.</li>
-          <li><strong>Alegi data efectivă</strong> a schimbării și modul de primire a facturii — pe e-mail sau prin poștă.</li>
-          <li><strong>Semnezi și transmiți cererea.</strong> Furnizorul nou verifică documentele și semnează în <strong>24 de ore</strong>; stadiul cererii îl urmărești din cont, în secțiunea de cereri.</li>
-        </ol>
-        <a class="btn btn-yellow" href="https://posf.ro" target="_blank" rel="noopener">Deschide platforma POSF ↗</a>
-      </article>
-
-      <article class="method">
-        <div class="method-top"><span class="mnum">Metoda 2 — Prin furnizorul nou</span><span class="tag local">SITE • TELEFON • SEDIU</span></div>
-        <h3>Direct cu furnizorul ales de tine</h3>
-        <p>Dacă preferi să vorbești cu cineva sau oferta aleasă se încheie mai simplu la furnizor, semnezi contractul cu el, iar el face demersurile în locul tău.</p>
-        <ol>
-          <li><strong>Contactezi furnizorul nou</strong> — pe site-ul lui, la telefon sau la un sediu — și îi spui ce ofertă vrei pentru adresa ta din Oltenia.</li>
-          <li><strong>Îi dai datele necesare:</strong> actul de identitate, codul POD de pe factură și indexul autocitit al contorului.</li>
-          <li><strong>Semnezi noul contract</strong> cu furnizorul, online, la telefon sau pe hârtie, după cum lucrează el.</li>
-          <li><strong>Furnizorul înregistrează contractul în POSF</strong> în cel mult <strong>2 zile lucrătoare</strong> de la semnare, împreună cu indexul contorului.</li>
-          <li><strong>Platforma notifică automat</strong> vechiul furnizor și operatorul de rețea, Distribuție Energie Oltenia — tu nu mai ai nimic de anunțat.</li>
-        </ol>
-        <a class="btn" href="#comparator" style="border-color:var(--line);color:var(--ink);background:var(--surface)">Vezi ofertele din Oltenia ↑</a>
-      </article>
-    </div>
-
-    <div class="after">
-      <h3>După semnare — ce se întâmplă, indiferent de metodă</h3>
-      <ul>
-        <li><strong>Nu anunți vechiul furnizor.</strong> POSF îl notifică automat, iar contractul vechi încetează la data schimbării efective.</li>
-        <li><strong>Schimbarea produce efecte</strong> în prima zi după 24 de ore de la inițierea procedurii sau la data ulterioară aleasă de tine.</li>
-        <li><strong>Alimentarea nu se întrerupe</strong> nicio clipă; contorul și rețeaua Distribuție Energie Oltenia rămân aceleași — se schimbă doar firma care îți emite factura.</li>
-        <li><strong>Factura finală</strong> cu decontul de la vechiul furnizor vine în cel mult <strong>42 de zile</strong> de la încetarea contractului; verific-o cu fotografia indexului din ziua schimbării.</li>
-        <li><strong>Drept de retragere:</strong> la contractele încheiate la distanță (online sau la telefon) te poți răzgândi în <strong>14 zile</strong> de la încheiere.</li>
-        <li><strong>Cost zero:</strong> schimbarea furnizorului este gratuită, iar perceperea oricăror taxe pentru procedură este interzisă.</li>
-      </ul>
-    </div>
-    <p class="note">Procedura este reglementată de Regulamentul POSF, aprobat prin Ordinul ANRE nr. 3/2022; platforma oficială este <a href="https://posf.ro" target="_blank" rel="noopener">posf.ro</a>. Verifică întotdeauna în contractul actual eventualul comision de încetare anticipată înainte de a semna cu noul furnizor.</p>
-  </section>
-
-  <section>
-    <div class="gh">
-      <div>
-        <p class="kicker">Gata pentru GitHub Pages</p>
-        <h2 class="sec" style="font-size:28px">Publică site-ul din repo-ul tău</h2>
-        <p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">Această pagină este un singur fișier <code>index.html</code>, fără server și fără build — exact ce cere GitHub Pages. Prețurile curente sunt înghețate la snapshot-ul din <strong>8 decembrie 2026</strong>, iar alerta cu tarifele finale ANRE pentru 1 ianuarie 2027 este actualizată la <strong>22 decembrie 2026</strong>; pentru prețuri noi, înlocuiești fișierul și faci push.</p>
-        <ol>
-          <li>Încarcă acest <code>index.html</code> în repo-ul <code>WebPowerTrack</code>, pe branch-ul <code>main</code>, în rădăcină.</li>
-          <li>Deschide <strong>Settings → Pages</strong> în GitHub.</li>
-          <li>La <em>Build and deployment</em>, alege <strong>Deploy from a branch</strong> → <code>main</code> / <code>/(root)</code> → Save.</li>
-          <li>În 1–2 minute site-ul e live la adresa de GitHub Pages a repo-ului.</li>
-        </ol>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <a class="btn btn-dark" href="https://github.com/mih4ipop4-bot/WebPowerTrack" target="_blank" rel="noopener" style="background:#0c1526;color:#fff">Deschide repo-ul WebPowerTrack ↗</a>
-        <a class="btn" href="#comparator" style="border-color:var(--line);color:var(--ink);background:var(--surface)">Înapoi la comparator</a>
-        <p style="font-size:13px;color:var(--muted);margin:4px 0 0">Sfat: păstrează numele fișierului <code>index.html</code> — GitHub Pages îl servește automat ca pagină principală.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="wrap" style="padding-left:0;padding-right:0">
-      <p style="margin:0">Surse pentru snapshot-ul din 8 decembrie 2026, toate pentru zona Distribuție Energie Oltenia: Hidroelectrica Viitor Hidro 1,2067 lei/kWh și Hidrofix 1,25065 lei/kWh; Premier Energy Furnizare — PE Rezidențial Online 1,56545 lei/kWh și Serviciu Universal 1,71816 lei/kWh; PPC Fix Online 1,55 lei/kWh (ofertă valabilă 1–31 dec 2026); Electrica Furnizare Serviciu Universal 1,94623 lei/kWh pentru zona DEO, 1 ian – 31 mar 2027; tarif de distribuție DEO în decembrie 0,33325 lei/kWh; tarife finale ANRE de la 1 ianuarie 2027, publicate în Monitorul Oficial nr. 1041 din 21 decembrie 2026 — Distribuție Energie Oltenia 364,97 lei/MWh fără TVA (+9,5%, Ordinul ANRE nr. 75/2026) și Transelectrica TL 40,19 lei/MWh fără TVA (+10,3%, Ordinul ANRE nr. 78/2026), cu efect aproximativ +3,9 bani/kWh cu TVA și prețuri indicative Hidroelectrica Viitor Hidro ~1,25 lei/kWh și Hidrofix ~1,29 lei/kWh la energie activă neschimbată; media pieței spot OPCOM pentru 1–5 decembrie 2026 (~1.998 lei/MWh, +172% față de 2025). Metodele și pașii de schimbare a furnizorului urmează Regulamentul POSF (Ordinul ANRE nr. 3/2022) și platforma oficială <a href="https://posf.ro" target="_blank" rel="noopener">posf.ro</a>. Verifică întotdeauna oferta pentru adresa exactă înainte de semnare. Pagină statică pregătită pentru GitHub Pages.</p>
-    </div>
-  </footer>
+<div class="hero"><h1>Cât plătești pentru curent în Oltenia în 2027?</h1><p>Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș și Teleorman. Dintre ofertele de mai jos, cea mai ieftină este <strong>Hidroelectrica Viitor Hidro, circa 1,25 lei/kWh</strong> (preț variabil).</p><p>La 150 kWh pe lună: 187 lei, față de 258 lei la Premier și 292 lei la Electrica în serviciul universal.</p></div><div class="card" style="padding:18px;margin:16px 0"><h2>Tarifele de rețea au crescut de la 1 ianuarie</h2><p>Distribuție Energie Oltenia: 364,97 lei/MWh fără TVA (+9,5%). Media națională anunțată de ANRE pentru rețea: 3,43 bani/kWh fără TVA, circa 4,15 cu TVA.</p></div>
+<section>
+<div class="grid2">
+<div class="card inner" id="calculator">
+<div class="calc" style="margin:-20px -20px 16px;border-radius:0">
+<h3>Calculator factură — Oltenia</h3>
+<p>Introdu consumul lunar. Variantele marcate „estimare” nu sunt confirmate pentru ianuarie. Abonamentele sunt incluse.</p>
+<label for="kwh">Consum lunar (kWh)</label>
+<input id="kwh" inputmode="numeric" max="2000" min="0" type="number" value="150"/><input aria-label="Consum lunar, glisor" id="kwhR" max="600" min="0" step="10" type="range" value="150"/>
+<label for="tarif">Tarif Oltenia (lei/kWh)</label>
+<select id="tarif"><option value="1.2457">1,25 — Hidroelectrica Viitor Hidro (estimare)</option><option value="1.71816">1,72 — Premier Energy Serviciu Universal</option><option value="1.94623">1,95 — Electrica Serviciu Universal</option><option value="1.2897">1,29 — Hidroelectrica Hidrofix (estimare)</option><option data-ab="0.99" value="1.589">1,59 — PPC Fix Online (estimare, neconfirmat)</option><option data-ab="0.25" value="1.6045">1,60 — Premier Rezidențial Online (estimare, neconfirmat)</option></select>
+<div aria-live="polite" class="calc-out">
+<div class="outbox"><div class="v" id="outMonth">187 lei</div><div class="l">Cost / lună la tariful ales</div></div>
+<div class="outbox"><div class="v" id="outYear">2.249 lei</div><div class="l">Cost / an la același consum</div></div>
 </div>
-
+<div class="diff" id="outDiff">La Hidroelectrica plătești cel mai puțin pentru acest consum.</div><ol id="rank"></ol>
+</div>
+</div>
+<div class="card inner">
+<h3>De ce crește prețul? Semnalul din piața spot</h3>
+<p>OPCOM — piața pentru ziua următoare — setează prețul la care furnizorii cumpără energia. Când spotul sare, ofertele cu preț fix se scumpesc la următoarea actualizare.</p>
+<div aria-hidden="true" class="bars">
+<div class="barcol"><span class="barval">~735 lei/MWh</span><div class="bar old"></div></div>
+<div class="barcol"><span class="barval">1.998 lei/MWh</span><div class="bar new"></div></div>
+</div>
+<div style="display:flex;gap:28px"><div class="barlab" style="flex:1">1–5 dec 2025<br/>medie estimată din creșterea raportată</div><div class="barlab" style="flex:1"><strong style="color:var(--red)">1–5 dec 2026 • +172%</strong><br/>medie OPCOM raportată</div></div>
+<p style="margin-top:14px">Nu înseamnă că factura ta crește cu 172% — prețul final include tarife reglementate și taxe — dar explică de ce furnizorii au majorat ofertele în decembrie și de ce serviciul universal urcă în ianuarie.</p>
+</div>
+</div>
+</section>
+<section id="comparator"><h2>Oferte pentru Oltenia, ianuarie 2027</h2><div class="card" style="padding:16px;overflow-x:auto"><table style="width:100%;text-align:left"><tr><th>Ofertă</th><th>lei/kWh</th></tr><tr><td><a href="https://www.clasicradio.ro/hidroelectrica-noile-preturi-din-ianuarie-2027-pe-regiuni/">Hidroelectrica Viitor Hidro</a> (variabil, estimare indicativă — oferta oficială de ianuarie nepublicată încă la 31 decembrie)</td><td>1,25</td></tr><tr><td><a href="https://www.infocontact.ro/pret-energie-electrica-2027/">Premier Energy, serviciu universal</a></td><td>1,72</td></tr><tr><td><a href="https://www.infocontact.ro/pret-energie-electrica-2027/">Electrica, serviciu universal</a> (până la 31 martie)</td><td>1,95</td></tr><tr><td>Hidroelectrica Hidrofix (estimare: decembrie + tarife noi)</td><td>≈ 1,29</td></tr><tr><td>PPC Fix Online (estimare; oferta din decembrie expira pe 31.12; abonament 0,99 lei/zi)</td><td>≈ 1,59</td></tr><tr><td>Premier Rezidențial Online (estimare din prețul de decembrie; abonament 0,25 lei/zi)</td><td>≈ 1,60</td></tr></table><p>Prețurile cu ≈ sunt calculate de noi (decembrie + ~3,9 bani/kWh cu TVA, efectul noilor tarife de rețea în Oltenia), nu sunt oferte confirmate pentru ianuarie. <a href="https://posf.ro/comparator?comparatorType=electric">Verifică în comparatorul ANRE</a></p></div></section>
+<section id="furnizori-locali">
+<div class="sec-head">
+<h2 class="sec">Furnizorii locali din Oltenia</h2>
+<p>Cine îți vinde curentul, cine ți-l aduce pe rețea și cine îl produce în regiune — trei roluri diferite, care apar toate pe factură sau în spatele ei.</p>
+</div>
+<div class="steps">
+<div class="step"><b style="font-size:12px;letter-spacing:.02em">PE</b><h4>Premier Energy Furnizare — furnizorul local</h4><p>Fosta CEZ Vânzare, furnizorul tradițional al Olteniei, cu sediul în Craiova, Calea Severinului nr. 97. Serviciul universal: 1,72 lei/kWh.</p></div>
+<div class="step"><b style="font-size:11px;letter-spacing:.02em">DEO</b><h4>Distribuție Energie Oltenia — rețeaua locală</h4><p>Operatorul rețelei din cele șapte județe; nu îl poți schimba. De la 1 ianuarie 2027 tariful de joasă tensiune este 364,97 lei/MWh fără TVA.</p></div>
+<div class="step"><b style="font-size:11px;letter-spacing:.02em">CEO</b><h4>Complexul Energetic Oltenia — producătorul local</h4><p>Producătorul de energie al regiunii, cu termocentralele de la <strong>Rovinari și Turceni (Gorj) și Ișalnița (Dolj)</strong>. Nu vinde direct consumatorilor casnici, dar prețul cu care vinde energia în piață influențează ce plătesc furnizorii — și, mai departe, factura ta.</p></div>
+</div>
+<div aria-label="Județe Oltenia" class="chips">
+<span class="chip">Dolj — Craiova</span>
+<span class="chip">Gorj — Târgu Jiu</span>
+<span class="chip">Mehedinți — Drobeta-Turnu Severin</span>
+<span class="chip">Olt — Slatina</span>
+<span class="chip">Vâlcea — Râmnicu Vâlcea</span>
+<span class="chip">Argeș — Pitești</span>
+<span class="chip">Teleorman — Alexandria</span>
+</div>
+</section>
+<section id="schimbare-furnizor">
+<div class="sec-head">
+<h2 class="sec">Cum schimbi furnizorul — metode și pași</h2>
+<p>Ai două căi, ambele gratuite: <strong>singur, online, prin platforma POSF a ANRE</strong>, sau <strong>direct prin furnizorul nou</strong> — pe site-ul lui, la telefon sau la sediu. În ambele cazuri, vechiul furnizor este anunțat automat, fără drumuri la ghișeu.</p>
+</div>
+<div aria-label="Reguli de bază la schimbarea furnizorului" class="facts">
+<span class="fact"><strong>0 lei</strong> — taxele de schimbare sunt interzise</span>
+<span class="fact"><strong>24 de ore</strong> — schimbarea produce efecte în prima zi după, sau la data aleasă de tine</span>
+<span class="fact"><strong>Fără întrerupere</strong> — alimentarea, contorul și rețeaua DEO rămân aceleași</span>
+<span class="fact"><strong>42 de zile</strong> — termenul maxim pentru factura finală de la vechiul furnizor</span>
+</div>
+<h3 class="subhead">Înainte să semnezi — pașii comuni</h3>
+<div class="steps">
+<div class="step"><b>1</b><h4>Verifică contractul actual</h4><p>Pe factura curentă caută „preț energie activă", tipul ofertei — concurențială sau serviciu universal — și operatorul de distribuție: în Oltenia trebuie să apară <strong>Distribuție Energie Oltenia</strong>. Dacă ai un contract cu <strong>preț fix pe perioadă determinată</strong>, verifică înainte dacă există un <strong>comision de încetare anticipată</strong> și cât mai ai până la expirare.</p></div>
+<div class="step"><b>2</b><h4>Compară ofertele pentru Oltenia</h4><p>Folosește comparatorul de mai sus — prețurile sunt deja cele pentru zona DEO (Dolj, Gorj, Mehedinți, Olt, Vâlcea, Argeș, Teleorman) — apoi confirmă prețul exact pentru locul tău de consum în comparatorul ANRE din platforma POSF. Uită-te și la abonamentul zilnic, durata contractului și dacă prețul e fix sau variabil.</p></div>
+<div class="step"><b>3</b><h4>Pregătește actele și indexul</h4><p>Ai nevoie de actul de identitate, codul POD de pe factură și indexul autocitit al contorului, de preferat cu fotografie. Detaliile sunt în lista de mai jos — cu ele la îndemână, oricare dintre cele două metode durează câteva minute.</p></div>
+</div>
+<div aria-label="Documente necesare pentru schimbarea furnizorului" class="docs">
+<div class="doc"><h4>Act de identitate</h4><p>Al titularului de contract; în POSF îl încarci direct în platformă.</p></div>
+<div class="doc"><h4>Codul POD</h4><p>Codul unic al locului de consum, de pe ultima factură — după el recunoaște platforma casa ta, nu după adresă.</p></div>
+<div class="doc"><h4>Index autocitit</h4><p>Citește contorul în ziua semnării și fotografiază-l; indexul stă la baza decontului final.</p></div>
+<div class="doc"><h4>Drept locativ</h4><p>Eventual o declarație pe propria răspundere privind dreptul de folosință a locuinței (proprietar, chiriaș etc.), dacă ți se cere.</p></div>
+</div>
+<h3 class="subhead">Alege metoda de schimbare</h3>
+<div class="methods">
+<article class="method featured">
+<div class="method-top"><span class="mnum">Metoda 1 — Online, singur</span><span class="tag best">PLATFORMĂ OFICIALĂ ANRE</span></div>
+<h3>Prin platforma POSF — posf.ro</h3>
+<p>POSF este platforma națională unică de schimbare a furnizorului, administrată de ANRE. Faci totul de acasă, fără să depinzi de programul vreunui sediu.</p>
+<ol>
+<li><strong>Îți faci cont</strong> pe <a href="https://posf.ro" rel="noopener" target="_blank">posf.ro</a> ca client final, cu adresa de e-mail; primești un cod de verificare și îți alegi parola.</li>
+<li><strong>Adaugi locul de consum</strong> cu codul POD de pe factură; platforma îți arată furnizorul și contractul actual.</li>
+<li><strong>Alegi oferta</strong> din comparatorul ANRE integrat în platformă și confirmi selecția.</li>
+<li><strong>Încarci documentele:</strong> actul de identitate și indexul autocitit al contorului, cu fotografia contorului din acea zi.</li>
+<li><strong>Alegi data efectivă</strong> a schimbării și modul de primire a facturii — pe e-mail sau prin poștă.</li>
+<li><strong>Semnezi și transmiți cererea.</strong> Furnizorul nou verifică documentele și semnează în <strong>24 de ore</strong>; stadiul cererii îl urmărești din cont, în secțiunea de cereri.</li>
+</ol>
+<a class="btn btn-yellow" href="https://posf.ro" rel="noopener" target="_blank">Deschide platforma POSF ↗</a>
+</article>
+<article class="method">
+<div class="method-top"><span class="mnum">Metoda 2 — Prin furnizorul nou</span><span class="tag local">SITE • TELEFON • SEDIU</span></div>
+<h3>Direct cu furnizorul ales de tine</h3>
+<p>Dacă preferi să vorbești cu cineva sau oferta aleasă se încheie mai simplu la furnizor, semnezi contractul cu el, iar el face demersurile în locul tău.</p>
+<ol>
+<li><strong>Contactezi furnizorul nou</strong> — pe site-ul lui, la telefon sau la un sediu — și îi spui ce ofertă vrei pentru adresa ta din Oltenia.</li>
+<li><strong>Îi dai datele necesare:</strong> actul de identitate, codul POD de pe factură și indexul autocitit al contorului.</li>
+<li><strong>Semnezi noul contract</strong> cu furnizorul, online, la telefon sau pe hârtie, după cum lucrează el.</li>
+<li><strong>Furnizorul înregistrează contractul în POSF</strong> în cel mult <strong>2 zile lucrătoare</strong> de la semnare, împreună cu indexul contorului.</li>
+<li><strong>Platforma notifică automat</strong> vechiul furnizor și operatorul de rețea, Distribuție Energie Oltenia — tu nu mai ai nimic de anunțat.</li>
+</ol>
+<a class="btn" href="#comparator" style="border-color:var(--line);color:var(--ink);background:var(--surface)">Vezi ofertele din Oltenia ↑</a>
+</article>
+</div>
+<div class="after">
+<h3>După semnare — ce se întâmplă, indiferent de metodă</h3>
+<ul>
+<li><strong>Nu anunți vechiul furnizor.</strong> POSF îl notifică automat, iar contractul vechi încetează la data schimbării efective.</li>
+<li><strong>Schimbarea produce efecte</strong> în prima zi după 24 de ore de la inițierea procedurii sau la data ulterioară aleasă de tine.</li>
+<li><strong>Alimentarea nu se întrerupe</strong> nicio clipă; contorul și rețeaua Distribuție Energie Oltenia rămân aceleași — se schimbă doar firma care îți emite factura.</li>
+<li><strong>Factura finală</strong> cu decontul de la vechiul furnizor vine în cel mult <strong>42 de zile</strong> de la încetarea contractului; verific-o cu fotografia indexului din ziua schimbării.</li>
+<li><strong>Drept de retragere:</strong> la contractele încheiate la distanță (online sau la telefon) te poți răzgândi în <strong>14 zile</strong> de la încheiere.</li>
+<li><strong>Cost zero:</strong> schimbarea furnizorului este gratuită, iar perceperea oricăror taxe pentru procedură este interzisă.</li>
+</ul>
+</div>
+<p class="note">Procedura este reglementată de Regulamentul POSF, aprobat prin Ordinul ANRE nr. 3/2022; platforma oficială este <a href="https://posf.ro" rel="noopener" target="_blank">posf.ro</a>. Verifică întotdeauna în contractul actual eventualul comision de încetare anticipată înainte de a semna cu noul furnizor.</p>
+</section>
+<footer>
+<div class="wrap" style="padding-left:0;padding-right:0">
+<p style="margin:0">Surse: articole Radio Clasic, Infocontact și Adevărul, decembrie 2026. Nu sunt date din comparatorul oficial.</p>
+</div>
+</footer>
+</div>
 <script>
-(function () {
-  var kwhEl = document.getElementById('kwh');
-  var tarifEl = document.getElementById('tarif');
-  var outMonth = document.getElementById('outMonth');
-  var outYear = document.getElementById('outYear');
-  var outDiff = document.getElementById('outDiff');
-  if (!kwhEl || !tarifEl || !outMonth || !outYear || !outDiff) return;
-
-  function fmt(n) {
-    return Math.round(n).toLocaleString('ro-RO') + ' lei';
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var k=$('kwh'),r=$('kwhR'),t=$('tarif');
+  if(!k||!r||!t)return;
+  function lei(n){return Math.round(n).toLocaleString('ro-RO')+' lei'}
+  function cost(o,q){return q*+o.value+30*+(o.dataset.ab||0)}
+  function calc(){
+    var q=Math.max(0,parseFloat(k.value)||0),sel=t.options[t.selectedIndex];
+    var list=[].map.call(t.options,function(o){return{o:o,c:cost(o,q)}}).sort(function(a,b){return a.c-b.c});
+    var best=list[0],m=cost(sel,q),max=list[list.length-1].c||1,d=m-best.c;
+    $('outMonth').textContent=lei(m);$('outYear').textContent=lei(m*12);
+    $('outDiff').textContent=d<0.5?'Este cea mai ieftină variantă pentru acest consum.':'Cu '+lei(d)+' pe lună ('+lei(d*12)+' pe an) peste cea mai ieftină variantă.';
+    $('rank').innerHTML='';
+    list.forEach(function(x){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-pressed',x.o===sel);
+      b.style.setProperty('--w',(x.c/max*100)+'%');
+      var n=document.createElement('span'),v=document.createElement('strong');
+      n.textContent=x.o.text.replace(/^[\d,]+ — /,'').replace(' (Oltenia)','');v.textContent=lei(x.c);
+      b.append(n,v);b.onclick=function(){t.value=x.o.value;calc()};
+      li.append(b);$('rank').append(li);
+    });
   }
-
-  function parseNumber(value) {
-    var n = parseFloat(String(value == null ? '' : value).replace(',', '.'));
-    return isFinite(n) ? n : 0;
-  }
-
-  function calc() {
-    var kwh = parseNumber(kwhEl.value);
-    if (kwh < 0) kwh = 0;
-    var tarif = parseNumber(tarifEl.value);
-    var month = kwh * tarif;
-    var year = month * 12;
-    var cheapest = kwh * 1.2067;
-
-    outMonth.textContent = fmt(month);
-    outYear.textContent = fmt(year);
-
-    if (tarif <= 1.2067) {
-      outDiff.textContent = 'La Hidroelectrica (1,21 lei/kWh în Oltenia) plătești cel mai puțin pentru acest consum.';
-    } else {
-      var diff = month - cheapest;
-      outDiff.textContent = 'Ai plăti cu ' + fmt(diff) + ' / lună mai mult decât la 1,21 lei/kWh (Hidroelectrica, Oltenia) — adică ' + fmt(diff * 12) + ' / an în plus la același consum.';
-    }
-  }
-
-  // Recalculează imediat la fiecare tastare, ștergere, lipire sau
-  // schimbare cu săgețile câmpului numeric, nu doar la ieșirea din câmp.
-  ['input', 'change', 'keyup', 'paste'].forEach(function (eventName) {
-    kwhEl.addEventListener(eventName, calc);
-  });
-
-  // Recalculează imediat și la schimbarea furnizorului/tarifului.
-  ['input', 'change'].forEach(function (eventName) {
-    tarifEl.addEventListener(eventName, calc);
-  });
-
+  k.addEventListener('input',function(){r.value=k.value;calc()});
+  r.addEventListener('input',function(){k.value=r.value;calc()});
+  t.addEventListener('change',calc);
   calc();
 })();
 </script>
